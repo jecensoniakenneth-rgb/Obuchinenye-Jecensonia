@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obuchinenye Jecensonia | Elite Recruiter Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0f172a;
+  --text: #ffffff;
+  --accent: #6366f1;
+}
+
+.light-mode {
+  --bg: #ffffff;
+  --text: #0f172a;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.4s ease;
+}
+
+section {
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+section.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-size: 2.8rem;
+  text-align: center;
+}
+
+.typing {
+  border-right: 3px solid var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+img.profile {
+  width: 150px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+  max-width: 900px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  padding: 15px;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">🌙</button>
+
+<a class="whatsapp" href="https://wa.me/2349031930000" target="_blank">💬</a>
+
+<section class="active">
+  <!-- ADD YOUR PHOTO HERE -->
+  <img src="your-photo.jpg" class="profile">
+
+  <h1 class="typing" id="typing"></h1>
+  <p>Healthcare Virtual Assistant | Recruitment & Talent Operations</p>
+</section>
+
+<section>
+  <h1>About Me</h1>
+  <p>I am an elite recruiter and virtual administrative professional specializing in sourcing, talent acquisition, and operational efficiency. I help businesses build high-performing remote teams.</p>
+</section>
+
+<section>
+  <h1>Core Skills</h1>
+  <div class="cards">
+    <div class="card">Talent Sourcing & Recruitment</div>
+    <div class="card">LinkedIn Boolean Search</div>
+    <div class="card">Applicant Tracking Systems (ATS)</div>
+    <div class="card">Interview Coordination</div>
+    <div class="card">Data Entry & Admin Support</div>
+  </div>
+</section>
+
+<section>
+  <h1>Recruiter Work Samples</h1>
+  <div class="cards">
+    <div class="card">
+      <h3>Job Posting</h3>
+      <p>Created high-converting job descriptions that increased applicant quality by 40%.</p>
+    </div>
+
+    <div class="card">
+      <h3>Boolean Search</h3>
+      <p>("React Native Developer" AND "7+ years") AND (Poland OR Germany OR Spain)</p>
+    </div>
+
+    <div class="card">
+      <h3>Candidate Outreach</h3>
+      <p>Hi [Name], I came across your profile and your experience in React Native stood out. I'd love to connect...</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h1>Contact</h1>
+  <p>Email: jecensoniakenneth@gmail.com</p>
+  <p>LinkedIn: linkedin.com/in/obuchinenye-j</p>
+</section>
+
+<script>
+// Typing Effect
+const text = "Elite Recruiter Portfolio";
+let i = 0;
+
+function typingEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typingEffect, 70);
+  }
+}
+typingEffect();
+
+// Dark Mode Toggle
+function toggleMode() {
+  document.body.classList.toggle("light-mode");
+}
+
+// Scroll Animation
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      section.classList.add("active");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
